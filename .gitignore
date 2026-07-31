@@ -66,6 +66,12 @@ yarn-error.log
 # testing
 /coverage
 
+# React Native 번들 산출물 (yarn android 시 자동 생성)
+android/app/src/main/assets/
+
+# 도구 폴더
+.omc/
+
 # Yarn
 .yarn/*
 !.yarn/patches

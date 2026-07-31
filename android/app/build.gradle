@@ -77,6 +77,14 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
+    // Windows 260자 경로 제한(ninja) 회피 — C++ 빌드 중간 산출물을 짧은 경로에 둔다.
+    // 기본값은 android/app/.cxx 인데, 프로젝트 경로가 길면 여기서 260자를 넘겨 빌드가 깨진다.
+    externalNativeBuild {
+        cmake {
+            buildStagingDirectory = file("C:/b")
+        }
+    }
+
     namespace "com.kopo14myapp"
     defaultConfig {
         applicationId "com.kopo14myapp"
@@ -117,3 +125,6 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// 아이콘 폰트(.ttf)를 APK에 넣어준다. 이게 없으면 아이콘이 네모(□)로 보인다.
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
